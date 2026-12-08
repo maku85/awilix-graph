@@ -11,6 +11,9 @@ importers:
       commander:
         specifier: ^11.0.0
         version: 11.1.0
+      typescript:
+        specifier: ^5.0.0
+        version: 5.9.3
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.4.14
@@ -30,9 +33,6 @@ importers:
       ts-node:
         specifier: ^10.9.0
         version: 10.9.2(@types/node@20.19.39)(typescript@5.9.3)
-      typescript:
-        specifier: ^5.0.0
-        version: 5.9.3
       vitest:
         specifier: ^4.1.5
         version: 4.1.5(@types/node@20.19.39)(@vitest/coverage-v8@4.1.5)(vite@8.0.10(@types/node@20.19.39)(jiti@2.6.1))
