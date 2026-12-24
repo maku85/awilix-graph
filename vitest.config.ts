@@ -8,8 +8,10 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**'],
+      // The CLI runs in a child process in e2e.test.ts, where v8 coverage cannot see it.
+      exclude: ['src/cli.ts'],
       // Raise these when coverage improves; never lower them.
-      thresholds: { statements: 71, branches: 66, functions: 76, lines: 73 },
+      thresholds: { statements: 87, branches: 78, functions: 90, lines: 89 },
     },
   },
 });
