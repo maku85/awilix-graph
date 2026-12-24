@@ -48,28 +48,28 @@ function parseFromSource(src: string): string[] {
 	// ES6 class — find constructor signature
 	if (src.startsWith('class')) {
 		const ctorMatch = src.match(/\bconstructor\s*\(([^)]*)\)/);
-		return ctorMatch ? parseParamStr(ctorMatch[1]) : [];
+		return ctorMatch ? parseParamStr(ctorMatch[1]!) : [];
 	}
 
 	// Regular named/anonymous function
 	if (src.startsWith('function') || src.startsWith('async function')) {
 		const match = src.match(/^(?:async\s+)?function\s*\w*\s*\(([^)]*)\)/);
-		return match ? parseParamStr(match[1]) : [];
+		return match ? parseParamStr(match[1]!) : [];
 	}
 
 	// Arrow function (possibly async): (params) => ... or async (params) => ...
 	if (src.startsWith('(') || src.startsWith('async')) {
 		const match = src.match(/^(?:async\s+)?\(([^)]*)\)/);
-		return match ? parseParamStr(match[1]) : [];
+		return match ? parseParamStr(match[1]!) : [];
 	}
 
 	// Single-param arrow without parentheses: x => ...
 	const singleArrow = src.match(/^(\w+)\s*=>/);
-	if (singleArrow) return [singleArrow[1]];
+	if (singleArrow) return [singleArrow[1]!];
 
 	// Fallback: grab the first parameter list found
 	const fallback = src.match(/\(([^)]*)\)/);
-	return fallback ? parseParamStr(fallback[1]) : [];
+	return fallback ? parseParamStr(fallback[1]!) : [];
 }
 
 function parseParamStr(paramStr: string): string[] {
@@ -129,7 +129,7 @@ function extractDestructuredKeys(inner: string): string[] {
 			const raw = current.trim();
 			if (!raw.startsWith('...')) {
 				// rest spread (...rest) is not a named dependency — skip it
-				const key = raw.split(/[=:]/)[0].trim();
+				const key = raw.split(/[=:]/)[0]!.trim();
 				if (key) keys.push(key);
 			}
 			current = '';

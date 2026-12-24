@@ -218,7 +218,6 @@ function printList(
 		process.stdout.write(`\n${pluralLabel[type]}\n`);
 		for (const name of names) {
 			// nodes is built from byType which is derived from the same nodes array, so find() always hits
-			// biome-ignore lint/style/noNonNullAssertion: guaranteed to exist
 			const node = nodes.find((n) => n.name === name)!;
 			const lifetimeBadge = node.lifetime ? ` [${node.lifetime}]` : '';
 			let suffix = '';

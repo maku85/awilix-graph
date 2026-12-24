@@ -3,7 +3,7 @@
  *
  * Two layers:
  *  1. Programmatic — calls the library API directly (fast, no subprocess).
- *  2. CLI subprocess — spawns the CLI via ts-node to cover flag parsing and
+ *  2. CLI subprocess — spawns the CLI via tsx to cover flag parsing and
  *     stdout/stderr output (one test per major feature flag).
  */
 
@@ -107,12 +107,12 @@ describe('Programmatic E2E — examples/container.js', () => {
 // ── 2. CLI subprocess E2E ─────────────────────────────────────────────────────
 
 /**
- * Spawn the CLI via ts-node and return stdout, stderr, and exit code.
+ * Spawn the CLI via tsx and return stdout, stderr, and exit code.
  */
 function cli(args: string[]): { out: string; err: string; code: number } {
 	const result = spawnSync(
 		process.execPath,
-		['--require', 'ts-node/register', CLI_ENTRY, '--container', CONTAINER_FILE, ...args],
+		['--import', 'tsx', CLI_ENTRY, '--container', CONTAINER_FILE, ...args],
 		{ encoding: 'utf8', cwd: ROOT, timeout: 30_000 }
 	);
 	return {
@@ -265,7 +265,7 @@ describe('CLI E2E — error handling', () => {
 	it('exits non-zero when the container file does not exist', () => {
 		const result = spawnSync(
 			process.execPath,
-			['--require', 'ts-node/register', CLI_ENTRY, '--container', '/no/such/file.js'],
+			['--import', 'tsx', CLI_ENTRY, '--container', '/no/such/file.js'],
 			{ encoding: 'utf8', cwd: ROOT, timeout: 30_000 }
 		);
 		expect(result.status).not.toBe(0);

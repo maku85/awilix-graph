@@ -24,7 +24,7 @@ describe('buildGraph', () => {
 			const graph = buildGraph([node('a', ['x']), node('b', ['x'])]);
 			const missing = graph.nodes.filter((n) => n.missing);
 			expect(missing).toHaveLength(1);
-			expect(missing[0].name).toBe('x');
+			expect(missing[0]?.name).toBe('x');
 		});
 	});
 

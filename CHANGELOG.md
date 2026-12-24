@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `awilix-graph/package.json` is now exported, so tools can read the installed version.
+
+### Fixed
+
+- `analyzeContainerFile()` no longer throws on an `aliasTo()` call without arguments.
+
+### Changed
+
+- CI tests every Node version against awilix 5, 10 and 14, and checks the packed tarball before release.
+
+## [0.3.2] - 2026-05-08
+
+### Added
+
+- `analyzeContainerFile(path)` — static analysis of a container file through the TypeScript Compiler API: no code is executed. The CLI now uses it, so loading TypeScript containers needs neither `ts-node` nor `tsx`.
+
+### Changed
+
+- `typescript` moved from `devDependencies` to `dependencies`.
+
+## [0.3.1] - 2026-05-08
+
+### Fixed
+
+- `inspectContainer()` detects dependencies on awilix 10+, where resolvers no longer expose the underlying function: it records which names the factory reads from a PROXY-mode cradle, and falls back to the CLASSIC spy.
+
 ## [0.3.0] - 2026-05-07
 
 ### Added

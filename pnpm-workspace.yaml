@@ -1,0 +1,2 @@
+allowBuilds:
+  esbuild: false # tsx and vite work with the prebuilt binary

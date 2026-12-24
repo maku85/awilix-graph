@@ -88,10 +88,8 @@ describe('analyzeContainerFile — examples/container.js', () => {
 });
 
 describe('analyzeContainerFile — inline fixtures', () => {
-	const FIXTURES = path.join(__dirname, 'fixtures');
-
 	it('detects aliasTo registrations', async () => {
-		const { buildFixture } = await import('./fixtures/helper');
+		const { buildFixture } = await import('./fixtures/helper.js');
 		const file = await buildFixture('alias', `
 const { createContainer, asClass, aliasTo } = require('awilix');
 class Logger {}
@@ -106,7 +104,7 @@ module.exports = c;
 	});
 
 	it('extracts CLASSIC-mode positional params', async () => {
-		const { buildFixture } = await import('./fixtures/helper');
+		const { buildFixture } = await import('./fixtures/helper.js');
 		const file = await buildFixture('classic', `
 const { createContainer, asFunction, InjectionMode } = require('awilix');
 const factory = (db, cache) => ({ db, cache });
@@ -119,7 +117,7 @@ module.exports = c;
 	});
 
 	it('extracts named-container PROXY pattern', async () => {
-		const { buildFixture } = await import('./fixtures/helper');
+		const { buildFixture } = await import('./fixtures/helper.js');
 		const file = await buildFixture('named-container', `
 const { createContainer, asFunction } = require('awilix');
 const factory = (container) => {
@@ -138,7 +136,7 @@ module.exports = c;
 	});
 
 	it('extracts TRANSIENT and SCOPED lifetimes', async () => {
-		const { buildFixture } = await import('./fixtures/helper');
+		const { buildFixture } = await import('./fixtures/helper.js');
 		const file = await buildFixture('lifetimes', `
 const { createContainer, asClass, Lifetime } = require('awilix');
 class A {}
@@ -156,7 +154,7 @@ module.exports = c;
 	});
 
 	it('handles cross-file imports', async () => {
-		const { buildMultiFileFixture } = await import('./fixtures/helper');
+		const { buildMultiFileFixture } = await import('./fixtures/helper.js');
 		const file = await buildMultiFileFixture('cross-file', {
 			'service.js': `
 class MyService {

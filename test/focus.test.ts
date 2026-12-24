@@ -137,7 +137,7 @@ describe('focusSubgraph — depth', () => {
 	it('depth=0 returns only the focus node', () => {
 		const sub = focusSubgraph(makeGraph(), 'database', 0);
 		expect(sub.nodes).toHaveLength(1);
-		expect(sub.nodes[0].name).toBe('database');
+		expect(sub.nodes[0]?.name).toBe('database');
 		expect(sub.edges).toHaveLength(0);
 	});
 

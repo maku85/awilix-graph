@@ -74,7 +74,7 @@ export function formatMermaid(graph: DependencyGraph): string {
 
 	for (const node of graph.nodes) {
 		const cls = nodeClass(node);
-		byClass[cls].push(nid(node.name));
+		byClass[cls]!.push(nid(node.name));
 	}
 
 	for (const [cls, ids] of Object.entries(byClass)) {
@@ -111,10 +111,10 @@ function buildNodeIdMap(nodes: GraphNode[]): Map<string, string> {
 	const result = new Map<string, string>();
 	for (const [base, names] of byBase) {
 		if (names.length === 1) {
-			result.set(names[0], base);
+			result.set(names[0]!, base);
 		} else {
 			for (let i = 0; i < names.length; i++)
-				result.set(names[i], `${base}_${i}`);
+				result.set(names[i]!, `${base}_${i}`);
 		}
 	}
 	return result;

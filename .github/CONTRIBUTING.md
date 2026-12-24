@@ -13,11 +13,15 @@ pnpm install
 ## Development workflow
 
 ```bash
-pnpm test          # run the full test suite (unit + integration + E2E)
-pnpm test:watch    # re-run tests on file change
-pnpm lint          # check with Biome
-pnpm lint:fix      # auto-fix lint issues
-pnpm build         # compile TypeScript → dist/
+pnpm check           # typecheck + lint + tests: run before opening a PR
+pnpm test            # run the full test suite (unit + integration + E2E)
+pnpm test:watch      # re-run tests on file change
+pnpm test:coverage   # tests with the coverage thresholds
+pnpm lint            # check with Biome
+pnpm format          # fix formatting and safe lint issues
+pnpm typecheck       # type-check src and test
+pnpm build           # compile TypeScript → dist/
+pnpm check:package   # pack, install the tarball and load every entry point (after build)
 ```
 
 Try the CLI against the bundled example container:
@@ -65,7 +69,6 @@ examples/
 ## Pull requests
 
 - Keep PRs focused: one feature or fix per PR
-- All tests must pass (`pnpm test`)
-- No lint errors (`pnpm lint`)
+- `pnpm check` must pass
 - Add or update tests for any changed behaviour
 - Update `CHANGELOG.md` under `[Unreleased]`

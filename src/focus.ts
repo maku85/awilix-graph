@@ -46,7 +46,7 @@ export function focusSubgraph(
 	let head = 0;
 
 	while (head < queue.length) {
-		const item = queue[head++];
+		const item = queue[head++]!;
 		if (included.has(item.name)) continue;
 		included.add(item.name);
 
@@ -102,7 +102,7 @@ export function limitDepth(
 	let head = 0;
 
 	while (head < queue.length) {
-		const item = queue[head++];
+		const item = queue[head++]!;
 		if (included.has(item.name)) continue;
 		included.add(item.name);
 

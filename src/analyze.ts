@@ -77,7 +77,7 @@ function tryExtractRegister(
 	if (!ts.isPropertyAccessExpression(call.expression)) return [];
 	if (call.expression.name.text !== 'register') return [];
 	if (call.arguments.length !== 1) return [];
-	const arg = call.arguments[0];
+	const arg = call.arguments[0]!;
 	if (!ts.isObjectLiteralExpression(arg)) return [];
 
 	const result: GraphNode[] = [];
@@ -107,7 +107,7 @@ function tryExtractRegistration(
 
 	if (factory === 'aliasTo') {
 		const arg = call.arguments[0];
-		const target = ts.isStringLiteral(arg) ? arg.text : undefined;
+		const target = arg && ts.isStringLiteral(arg) ? arg.text : undefined;
 		return {
 			name,
 			type: 'alias',
@@ -133,7 +133,7 @@ function extractDeps(expr: ts.Expression, checker: ts.TypeChecker): string[] {
 	if (sym) {
 		const decls = sym.getDeclarations();
 		if (decls?.length) {
-			const decl = decls[0];
+			const decl = decls[0]!;
 			if (!decl.getSourceFile().fileName.includes('node_modules')) {
 				// For indirect bindings (destructured require / import specifiers) the
 				// symbol points to the binding site, not the original class. Try direct
@@ -154,7 +154,7 @@ function extractDeps(expr: ts.Expression, checker: ts.TypeChecker): string[] {
 	if (typeSym) {
 		const typeDecls = typeSym.getDeclarations();
 		if (typeDecls?.length) {
-			const decl = typeDecls[0];
+			const decl = typeDecls[0]!;
 			if (!decl.getSourceFile().fileName.includes('node_modules')) {
 				return extractFromDecl(decl);
 			}
@@ -177,7 +177,7 @@ function extractFromDecl(decl: ts.Declaration): string[] {
 	if (ts.isClassDeclaration(decl) || ts.isClassExpression(decl)) {
 		const ctor = decl.members.find(ts.isConstructorDeclaration);
 		if (!ctor?.parameters.length) return [];
-		return extractFromParam(ctor.parameters[0]);
+		return extractFromParam(ctor.parameters[0]!);
 	}
 
 	if (
@@ -186,7 +186,7 @@ function extractFromDecl(decl: ts.Declaration): string[] {
 		ts.isArrowFunction(decl)
 	) {
 		if (!decl.parameters.length) return [];
-		return extractFromParam(decl.parameters[0]);
+		return extractFromParam(decl.parameters[0]!);
 	}
 
 	// const foo = (...) => ...  /  const foo = function(...) { ... }
@@ -194,7 +194,7 @@ function extractFromDecl(decl: ts.Declaration): string[] {
 		const init = decl.initializer;
 		if (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) {
 			if (!init.parameters.length) return [];
-			return extractFromParam(init.parameters[0]);
+			return extractFromParam(init.parameters[0]!);
 		}
 	}
 

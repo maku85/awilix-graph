@@ -3,7 +3,7 @@ import { formatDot } from '../src/format/dot';
 import { formatHtml } from '../src/format/html';
 import { formatJson } from '../src/format/json';
 import { formatMermaid } from '../src/format/mermaid';
-import type { DependencyGraph, GraphNode } from '../src/types';
+import type { DependencyGraph } from '../src/types';
 
 function makeGraph(overrides: Partial<DependencyGraph> = {}): DependencyGraph {
 	return {

@@ -65,7 +65,7 @@ describe('computeStats', () => {
 	it('sets instability to null for isolated nodes (fan-in = fan-out = 0)', () => {
 		const graph = buildGraph([node('isolated')]);
 		const stats = computeStats(graph);
-		expect(stats.nodes[0].instability).toBeNull();
+		expect(stats.nodes[0]?.instability).toBeNull();
 	});
 
 	it('sorts nodes by fan-in descending, then fan-out descending', () => {

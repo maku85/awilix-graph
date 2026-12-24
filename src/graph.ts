@@ -67,7 +67,7 @@ function detectCycles(nodes: GraphNode[]): string[][] {
 		pushNode(startNode.name);
 
 		while (stack.length > 0) {
-			const frame = stack[stack.length - 1];
+			const frame = stack[stack.length - 1]!;
 
 			if (frame.childIdx >= frame.children.length) {
 				// All children processed — backtrack
@@ -78,7 +78,7 @@ function detectCycles(nodes: GraphNode[]): string[][] {
 				continue;
 			}
 
-			const dep = frame.children[frame.childIdx++];
+			const dep = frame.children[frame.childIdx++]!;
 			if (!adjacency.has(dep)) continue; // skip missing nodes
 
 			if (!visited.has(dep)) {

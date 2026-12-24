@@ -568,7 +568,7 @@ describe('Duplicate dependency deduplication', () => {
 		]);
 		const fromSvc = graph.edges.filter((e) => e.from === 'svc');
 		expect(fromSvc).toHaveLength(1);
-		expect(fromSvc[0].to).toBe('logger');
+		expect(fromSvc[0]?.to).toBe('logger');
 	});
 
 	it('does not alter node.dependencies — only edges are deduplicated', () => {

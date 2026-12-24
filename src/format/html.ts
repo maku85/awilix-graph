@@ -52,7 +52,7 @@ export function formatHtml(graph: DependencyGraph): string {
 			? `
   <section class="issues cycles">
     <h2>⚠ Cycles (${cycleCount})</h2>
-    <ul>${graph.cycles.map((c) => `<li>${c.map(esc).join(' → ')} → ${esc(c[0])}</li>`).join('')}</ul>
+    <ul>${graph.cycles.map((c) => `<li>${c.map(esc).join(' → ')} → ${esc(c[0]!)}</li>`).join('')}</ul>
   </section>`
 			: '';
 

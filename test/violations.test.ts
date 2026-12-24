@@ -31,23 +31,23 @@ describe('detectViolations', () => {
 	it('detects SINGLETON → TRANSIENT as an error', () => {
 		const nodes = [node('svc', ['dep'], 'SINGLETON'), node('dep', [], 'TRANSIENT')];
 		const [v] = detectViolations(nodes, [edge('svc', 'dep')]);
-		expect(v.severity).toBe('error');
-		expect(v.from).toBe('svc');
-		expect(v.to).toBe('dep');
-		expect(v.fromLifetime).toBe('SINGLETON');
-		expect(v.toLifetime).toBe('TRANSIENT');
+		expect(v?.severity).toBe('error');
+		expect(v?.from).toBe('svc');
+		expect(v?.to).toBe('dep');
+		expect(v?.fromLifetime).toBe('SINGLETON');
+		expect(v?.toLifetime).toBe('TRANSIENT');
 	});
 
 	it('detects SINGLETON → SCOPED as an error', () => {
 		const nodes = [node('svc', ['dep'], 'SINGLETON'), node('dep', [], 'SCOPED')];
 		const [v] = detectViolations(nodes, [edge('svc', 'dep')]);
-		expect(v.severity).toBe('error');
+		expect(v?.severity).toBe('error');
 	});
 
 	it('detects SCOPED → TRANSIENT as a warning', () => {
 		const nodes = [node('svc', ['dep'], 'SCOPED'), node('dep', [], 'TRANSIENT')];
 		const [v] = detectViolations(nodes, [edge('svc', 'dep')]);
-		expect(v.severity).toBe('warning');
+		expect(v?.severity).toBe('warning');
 	});
 
 	it('ignores edges where either node has no declared lifetime', () => {
@@ -69,7 +69,7 @@ describe('detectViolations', () => {
 		const edges = [edge('root', 'a'), edge('root', 'b')];
 		const v = detectViolations(nodes, edges);
 		expect(v).toHaveLength(2);
-		expect(v.every((x) => x.severity === 'error')).toBe(true);
+		expect(v?.every((x) => x.severity === 'error')).toBe(true);
 	});
 });
 
@@ -83,7 +83,7 @@ describe('buildGraph violations integration', () => {
 		];
 		const { violations } = buildGraph(nodes);
 		expect(violations).toHaveLength(1);
-		expect(violations![0].severity).toBe('error');
+		expect(violations![0]?.severity).toBe('error');
 	});
 
 	it('graph.violations is empty when no violations exist', () => {
@@ -116,7 +116,7 @@ describe('detectViolations — all severity combinations', () => {
 				expect(result).toEqual([]);
 			} else {
 				expect(result).toHaveLength(1);
-				expect(result[0].severity).toBe(expected);
+				expect(result[0]?.severity).toBe(expected);
 			}
 		});
 	}

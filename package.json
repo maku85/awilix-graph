@@ -15,6 +15,7 @@
   "engines": {
     "node": ">=20.0.0"
   },
+  "packageManager": "pnpm@11.9.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -22,7 +23,8 @@
       "types": "./dist/index.d.ts",
       "require": "./dist/index.js",
       "default": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "bin": {
     "awilix-graph": "dist/cli.js"
@@ -35,25 +37,23 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "postbuild": "node -e \"const {readFileSync: r,writeFileSync: w}=require('fs');const f='dist/cli.js';w(f,'#!/usr/bin/env node\\n'+r(f,'utf8'));require('fs').chmodSync(f,'755')\"",
     "prepublishOnly": "pnpm build && pnpm test",
-    "release": "release-it",
-    "release:patch": "release-it patch --ci",
-    "release:minor": "release-it minor --ci",
-    "release:major": "release-it major --ci",
-    "dev": "ts-node src/cli.ts",
-    "example": "ts-node src/cli.ts -c examples/container.js -f mermaid",
-    "example:dot": "ts-node src/cli.ts -c examples/container.js -f dot",
-    "example:json": "ts-node src/cli.ts -c examples/container.js -f json",
+    "dev": "tsx src/cli.ts",
+    "example": "tsx src/cli.ts -c examples/container.js -f mermaid",
+    "example:dot": "tsx src/cli.ts -c examples/container.js -f dot",
+    "example:json": "tsx src/cli.ts -c examples/container.js -f json",
     "test": "vitest run",
     "test:unit": "vitest run --config vitest.unit.config.ts",
     "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "lint": "biome check src",
-    "lint:fix": "biome check --write src",
-    "format": "biome format --write src"
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "check:package": "node scripts/check-package.mjs"
   },
   "keywords": [
     "awilix",
@@ -74,12 +74,11 @@
     "typescript": "^5.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.14",
-    "@types/node": "^20.0.0",
-    "@vitest/coverage-v8": "^4.1.5",
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^4.1.12",
     "awilix": "^10.0.0",
-    "release-it": "^20.0.1",
-    "ts-node": "^10.9.0",
-    "vitest": "^4.1.5"
+    "tsx": "^4.23.16",
+    "vitest": "^4.1.12"
   }
 }

@@ -17,7 +17,7 @@ describe('parseDependencies', () => {
 	});
 
 	it('handles single-param arrow without parentheses', () => {
-		// biome-ignore lint/style/useArrowFunction: testing named single-arg arrow
+		// biome-ignore lint/complexity/useArrowFunction: testing named single-arg arrow
 		const fn = function (x: unknown) {
 			return x;
 		};
@@ -60,7 +60,7 @@ describe('parseDependencies', () => {
 		// eslint-disable-next-line @typescript-eslint/no-require-imports
 		const { RESOLVER } = require('awilix') as { RESOLVER: symbol };
 		const fn = () => {};
-		(fn as Record<symbol, unknown>)[RESOLVER] = { inject: ['dep1', 'dep2'] };
+		(fn as unknown as Record<symbol, unknown>)[RESOLVER] = { inject: ['dep1', 'dep2'] };
 		expect(parseDependencies(fn)).toEqual(['dep1', 'dep2']);
 	});
 
@@ -68,7 +68,7 @@ describe('parseDependencies', () => {
 		// eslint-disable-next-line @typescript-eslint/no-require-imports
 		const { RESOLVER } = require('awilix') as { RESOLVER: symbol };
 		const fn = () => {};
-		(fn as Record<symbol, unknown>)[RESOLVER] = { inject: () => ['a', 'b'] };
+		(fn as unknown as Record<symbol, unknown>)[RESOLVER] = { inject: () => ['a', 'b'] };
 		expect(parseDependencies(fn)).toEqual(['a', 'b']);
 	});
 });

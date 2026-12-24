@@ -102,7 +102,7 @@ function detectAliasTarget(resolver: AnyResolver): string | null {
 	} catch {
 		// ignore
 	}
-	return calls.length === 1 ? calls[0] : null;
+	return calls.length === 1 ? calls[0]! : null;
 }
 
 // Primary: run the resolver in PROXY mode with a recording cradle.

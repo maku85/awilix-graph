@@ -28,6 +28,7 @@ class OrderRepository {
 }
 
 // Factory function (asFunction)
+// biome-ignore lint/correctness/noUnusedFunctionParameters: the destructured key is the dependency the graph shows
 const makeTokenService = ({ config }) => ({
   sign:   payload => `jwt:${JSON.stringify(payload)}`,
   verify: token   => JSON.parse(token.replace('jwt:', '')),

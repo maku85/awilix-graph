@@ -4,39 +4,59 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    name: Node ${{ matrix.node-version }}
+    name: Node ${{ matrix.node }} / awilix ${{ matrix.awilix }}
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        node-version: [20, 22, 24, 26]
-
+        # Node 20 stays until engines moves to >=22 (next minor release).
+        node: [20, 22, 24, 26]
+        # Lowest declared peer, locked dev version, latest major.
+        awilix: [5, 10, 14]
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # version from package.json "packageManager"
+      - uses: actions/setup-node@v7
         with:
-          version: latest
-
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
+          node-version: ${{ matrix.node }}
           cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Not committed: only switches the awilix major for this job.
+      - run: pnpm add -D awilix@${{ matrix.awilix }}
+      - run: pnpm build
+      # Coverage thresholds on one leg only.
+      - run: ${{ matrix.node == 24 && matrix.awilix == 10 && 'pnpm test:coverage' || 'pnpm test' }}
+      - run: pnpm check:package
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+  lint:
+    name: Lint and typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Build
-        run: pnpm build
-
-      - name: Test
-        run: pnpm test
+  # Single required check for branch rules, so changing the matrix needs no settings change.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [test, lint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All jobs succeeded
+        run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = false
