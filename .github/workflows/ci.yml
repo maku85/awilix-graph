@@ -23,17 +23,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6 # version from package.json "packageManager"
+      # pnpm 11 needs Node >= 22.13: install and build on 24, then test on the matrix version.
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Not committed: only switches the awilix major for this job.
       - run: pnpm add -D awilix@${{ matrix.awilix }}
       - run: pnpm build
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version
       # Coverage thresholds on one leg only.
-      - run: ${{ matrix.node == 24 && matrix.awilix == 10 && 'pnpm test:coverage' || 'pnpm test' }}
-      - run: pnpm check:package
+      - run: node node_modules/vitest/vitest.mjs run ${{ matrix.node == 24 && matrix.awilix == 10 && '--coverage' || '' }}
+      - run: node scripts/check-package.mjs
 
   lint:
     name: Lint and typecheck
