@@ -2,7 +2,7 @@
   "name": "awilix-graph",
   "version": "0.3.2",
   "description": "Inspect an Awilix DI container and generate a visual dependency graph (DOT/Mermaid/JSON/HTML)",
-  "author": "Maku <makuma85@gmail.com>",
+  "author": "Maku (https://github.com/maku85)",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -13,7 +13,7 @@
     "url": "https://github.com/maku85/awilix-graph/issues"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22"
   },
   "packageManager": "pnpm@11.9.0",
   "main": "dist/index.js",
@@ -30,10 +30,7 @@
     "awilix-graph": "dist/cli.js"
   },
   "files": [
-    "dist/**/*.js",
-    "dist/**/*.d.ts",
-    "README.md",
-    "LICENSE",
+    "dist",
     "CHANGELOG.md"
   ],
   "scripts": {
@@ -70,15 +67,15 @@
     "awilix": ">=5.0.0"
   },
   "dependencies": {
-    "commander": "^11.0.0",
+    "commander": "^14.0.3",
     "typescript": "^5.0.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@types/node": "^22.20.8",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "awilix": "^10.0.0",
     "tsx": "^4.23.16",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }

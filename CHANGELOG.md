@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** support for Node.js 20, which reached end of life in April 2026. Node.js 22 or later is required.
+
 ### Added
 
 - `awilix-graph/package.json` is now exported, so tools can read the installed version.
@@ -17,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** the CLI exits with an error on unexpected positional arguments (`awilix-graph extra`) instead of ignoring them (commander 11 → 14).
 - CI tests every Node version against awilix 5, 10 and 14, and checks the packed tarball before release.
 - Releases are published from GitHub Actions with npm trusted publishing, so each version carries a provenance attestation.
 
