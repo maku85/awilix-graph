@@ -16,29 +16,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Node 20 stays until engines moves to >=22 (next minor release).
-        node: [20, 22, 24, 26]
+        node: [22, 24, 26]
         # Lowest declared peer, locked dev version, latest major.
         awilix: [5, 10, 14]
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6 # version from package.json "packageManager"
-      # pnpm 11 needs Node >= 22.13: install and build on 24, then test on the matrix version.
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ matrix.node }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Not committed: only switches the awilix major for this job.
       - run: pnpm add -D awilix@${{ matrix.awilix }}
       - run: pnpm build
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node }}
-      - run: node --version
       # Coverage thresholds on one leg only.
-      - run: node node_modules/vitest/vitest.mjs run ${{ matrix.node == 24 && matrix.awilix == 10 && '--coverage' || '' }}
-      - run: node scripts/check-package.mjs
+      - run: ${{ matrix.node == 24 && matrix.awilix == 10 && 'pnpm test:coverage' || 'pnpm test' }}
+      - run: pnpm check:package
 
   lint:
     name: Lint and typecheck
