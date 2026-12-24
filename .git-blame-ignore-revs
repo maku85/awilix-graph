@@ -1,0 +1,5 @@
+# Formatting-only commits, skipped by `git blame` (GitHub reads this file too).
+# Locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: format with the standard Biome config (2 spaces, width 100)
+1962c9a1411d57c393a03fd2cb05ee5c9b59e4f3
