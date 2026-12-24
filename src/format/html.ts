@@ -1,76 +1,70 @@
 import type { DependencyGraph } from '../types';
 
 export function formatHtml(graph: DependencyGraph): string {
-	const allViolations = graph.violations ?? [];
-	const violationErrors = allViolations.filter((v) => v.severity === 'error');
-	const violationWarnings = allViolations.filter(
-		(v) => v.severity === 'warning'
-	);
-	const nodeCount = graph.nodes.filter((n) => !n.missing).length;
-	const missingCount = graph.nodes.filter((n) => n.missing).length;
-	const edgeCount = graph.edges.length;
-	const cycleCount = graph.cycles.length;
+  const allViolations = graph.violations ?? [];
+  const violationErrors = allViolations.filter((v) => v.severity === 'error');
+  const violationWarnings = allViolations.filter((v) => v.severity === 'warning');
+  const nodeCount = graph.nodes.filter((n) => !n.missing).length;
+  const missingCount = graph.nodes.filter((n) => n.missing).length;
+  const edgeCount = graph.edges.length;
+  const cycleCount = graph.cycles.length;
 
-	const statsItems = [
-		`${nodeCount} node${nodeCount !== 1 ? 's' : ''}`,
-		`${edgeCount} edge${edgeCount !== 1 ? 's' : ''}`,
-		missingCount > 0 ? `${missingCount} missing` : null,
-		cycleCount > 0 ? `${cycleCount} cycle${cycleCount !== 1 ? 's' : ''}` : null,
-		allViolations.length > 0
-			? `${allViolations.length} violation${allViolations.length !== 1 ? 's' : ''}`
-			: null,
-	]
-		.filter(Boolean)
-		.join(' · ');
+  const statsItems = [
+    `${nodeCount} node${nodeCount !== 1 ? 's' : ''}`,
+    `${edgeCount} edge${edgeCount !== 1 ? 's' : ''}`,
+    missingCount > 0 ? `${missingCount} missing` : null,
+    cycleCount > 0 ? `${cycleCount} cycle${cycleCount !== 1 ? 's' : ''}` : null,
+    allViolations.length > 0
+      ? `${allViolations.length} violation${allViolations.length !== 1 ? 's' : ''}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
-	const esc = (s: string): string =>
-		s
-			.replace(/&/g, '&amp;')
-			.replace(/</g, '&lt;')
-			.replace(/>/g, '&gt;')
-			.replace(/"/g, '&quot;');
+  const esc = (s: string): string =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-	// Escape </script> to prevent HTML injection when embedding JSON.
-	const graphJson = JSON.stringify({
-		nodes: graph.nodes,
-		edges: graph.edges,
-		cycles: graph.cycles,
-		violations: allViolations,
-	}).replace(/</g, '\\u003c');
+  // Escape </script> to prevent HTML injection when embedding JSON.
+  const graphJson = JSON.stringify({
+    nodes: graph.nodes,
+    edges: graph.edges,
+    cycles: graph.cycles,
+    violations: allViolations,
+  }).replace(/</g, '\\u003c');
 
-	const violationsHtml =
-		allViolations.length > 0
-			? `
+  const violationsHtml =
+    allViolations.length > 0
+      ? `
   <section class="issues violations${violationErrors.length === 0 ? ' warnings-only' : ''}">
     <h2>${violationErrors.length > 0 ? '✗' : '⚠'} Lifetime Violations — ${violationErrors.length} error${violationErrors.length !== 1 ? 's' : ''}, ${violationWarnings.length} warning${violationWarnings.length !== 1 ? 's' : ''}</h2>
     <ul>${allViolations.map((v) => `<li class="v-${v.severity}"><b>${esc(v.from)}</b> [${v.fromLifetime}] → <b>${esc(v.to)}</b> [${v.toLifetime}]</li>`).join('')}</ul>
   </section>`
-			: '';
+      : '';
 
-	const cyclesHtml =
-		cycleCount > 0
-			? `
+  const cyclesHtml =
+    cycleCount > 0
+      ? `
   <section class="issues cycles">
     <h2>⚠ Cycles (${cycleCount})</h2>
     <ul>${graph.cycles.map((c) => `<li>${c.map(esc).join(' → ')} → ${esc(c[0]!)}</li>`).join('')}</ul>
   </section>`
-			: '';
+      : '';
 
-	const legendHtml = [
-		{ color: '#a8d8a8', border: '#4a8a4a', label: 'class' },
-		{ color: '#a8c4e8', border: '#2a6090', label: 'function' },
-		{ color: '#f8d878', border: '#a07820', label: 'value' },
-		{ color: '#d8b4fe', border: '#7c3aed', label: 'alias' },
-		{ color: '#f0f0f0', border: '#aaaaaa', label: 'missing' },
-		{ color: '#fca5a5', border: '#dc2626', label: 'error' },
-	]
-		.map(
-			(e) =>
-				`<span class="legend-item"><span class="legend-swatch" style="background:${e.color};border-color:${e.border}"></span>${e.label}</span>`
-		)
-		.join('');
+  const legendHtml = [
+    { color: '#a8d8a8', border: '#4a8a4a', label: 'class' },
+    { color: '#a8c4e8', border: '#2a6090', label: 'function' },
+    { color: '#f8d878', border: '#a07820', label: 'value' },
+    { color: '#d8b4fe', border: '#7c3aed', label: 'alias' },
+    { color: '#f0f0f0', border: '#aaaaaa', label: 'missing' },
+    { color: '#fca5a5', border: '#dc2626', label: 'error' },
+  ]
+    .map(
+      (e) =>
+        `<span class="legend-item"><span class="legend-swatch" style="background:${e.color};border-color:${e.border}"></span>${e.label}</span>`,
+    )
+    .join('');
 
-	return `<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">

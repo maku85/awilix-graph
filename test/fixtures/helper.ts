@@ -9,11 +9,11 @@ const TMP = path.join(os.tmpdir(), 'awilix-graph-fixtures');
  * The `slug` is used to derive a unique, stable directory name per test.
  */
 export async function buildFixture(slug: string, content: string): Promise<string> {
-	const dir = path.join(TMP, slug);
-	fs.mkdirSync(dir, { recursive: true });
-	const file = path.join(dir, 'container.js');
-	fs.writeFileSync(file, content.trim(), 'utf8');
-	return file;
+  const dir = path.join(TMP, slug);
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'container.js');
+  fs.writeFileSync(file, content.trim(), 'utf8');
+  return file;
 }
 
 /**
@@ -21,14 +21,14 @@ export async function buildFixture(slug: string, content: string): Promise<strin
  * Returns the absolute path to the `entryFile` within that directory.
  */
 export async function buildMultiFileFixture(
-	slug: string,
-	files: Record<string, string>,
-	entryFile: string
+  slug: string,
+  files: Record<string, string>,
+  entryFile: string,
 ): Promise<string> {
-	const dir = path.join(TMP, slug);
-	fs.mkdirSync(dir, { recursive: true });
-	for (const [name, content] of Object.entries(files)) {
-		fs.writeFileSync(path.join(dir, name), content.trim(), 'utf8');
-	}
-	return path.join(dir, entryFile);
+  const dir = path.join(TMP, slug);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [name, content] of Object.entries(files)) {
+    fs.writeFileSync(path.join(dir, name), content.trim(), 'utf8');
+  }
+  return path.join(dir, entryFile);
 }

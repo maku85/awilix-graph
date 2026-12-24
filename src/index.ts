@@ -9,16 +9,16 @@ export { buildGraph } from './graph';
 export { inspectContainer } from './inspect';
 export { computeStats } from './stats';
 export type {
-	DependencyGraph,
-	GraphEdge,
-	GraphNode,
-	GraphStats,
-	Lifetime,
-	LifetimeViolation,
-	NodeStats,
-	NodeType,
-	OutputFormat,
-	ViolationSeverity,
+  DependencyGraph,
+  GraphEdge,
+  GraphNode,
+  GraphStats,
+  Lifetime,
+  LifetimeViolation,
+  NodeStats,
+  NodeType,
+  OutputFormat,
+  ViolationSeverity,
 } from './types';
 export { detectViolations } from './violations';
 
@@ -31,7 +31,7 @@ import { inspectContainer } from './inspect';
 import type { DependencyGraph, OutputFormat } from './types';
 
 interface AwilixContainer {
-	registrations: Record<string, unknown>;
+  registrations: Record<string, unknown>;
 }
 
 /**
@@ -44,34 +44,28 @@ interface AwilixContainer {
  * const container = createContainer().register({ ... })
  * console.log(render(container, 'mermaid'))
  */
-export function render(
-	container: AwilixContainer,
-	format: OutputFormat = 'mermaid'
-): string {
-	const graph = inspect(container);
-	return renderGraph(graph, format);
+export function render(container: AwilixContainer, format: OutputFormat = 'mermaid'): string {
+  const graph = inspect(container);
+  return renderGraph(graph, format);
 }
 
 /**
  * Inspect a container and return the raw graph data structure.
  */
 export function inspect(container: AwilixContainer): DependencyGraph {
-	const nodes = inspectContainer(container);
-	return buildGraph(nodes);
+  const nodes = inspectContainer(container);
+  return buildGraph(nodes);
 }
 
-export function renderGraph(
-	graph: DependencyGraph,
-	format: OutputFormat
-): string {
-	switch (format) {
-		case 'dot':
-			return formatDot(graph);
-		case 'mermaid':
-			return formatMermaid(graph);
-		case 'json':
-			return formatJson(graph);
-		case 'html':
-			return formatHtml(graph);
-	}
+export function renderGraph(graph: DependencyGraph, format: OutputFormat): string {
+  switch (format) {
+    case 'dot':
+      return formatDot(graph);
+    case 'mermaid':
+      return formatMermaid(graph);
+    case 'json':
+      return formatJson(graph);
+    case 'html':
+      return formatHtml(graph);
+  }
 }
