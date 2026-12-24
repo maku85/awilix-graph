@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - CI tests every Node version against awilix 5, 10 and 14, and checks the packed tarball before release.
+- Releases are published from GitHub Actions with npm trusted publishing, so each version carries a provenance attestation.
 
 ## [0.3.2] - 2026-05-08
 
