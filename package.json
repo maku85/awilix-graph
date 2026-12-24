@@ -1,6 +1,6 @@
 {
   "name": "awilix-graph",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Inspect an Awilix DI container and generate a visual dependency graph (DOT/Mermaid/JSON/HTML)",
   "author": "Maku (https://github.com/maku85)",
   "license": "MIT",
