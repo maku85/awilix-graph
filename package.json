@@ -74,7 +74,7 @@
     "@biomejs/biome": "^2.6.12",
     "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^5.1.2",
-    "awilix": "^10.0.0",
+    "awilix": "^14.0.2",
     "tsx": "^4.23.16",
     "vitest": "^5.1.2"
   }
