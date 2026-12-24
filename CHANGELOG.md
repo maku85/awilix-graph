@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
 ### Removed
 
 - **Breaking:** support for Node.js 20, which reached end of life in April 2026. Node.js 22 or later is required.
