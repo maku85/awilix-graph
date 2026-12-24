@@ -11,11 +11,11 @@ import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import type { AwilixContainer } from 'awilix';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildGraph } from '../src/graph';
 import { renderGraph } from '../src/index';
 import { inspectContainer } from '../src/inspect';
-import { loadContainer } from '../src/load';
 import type { DependencyGraph } from '../src/types';
 
 // ── shared paths ──────────────────────────────────────────────────────────────
@@ -29,8 +29,8 @@ const CLI_ENTRY = path.join(ROOT, 'src/cli.ts');
 describe('Programmatic E2E — examples/container.js', () => {
   let graph: DependencyGraph;
 
-  beforeAll(async () => {
-    const container = await loadContainer(CONTAINER_FILE);
+  beforeAll(() => {
+    const container = require(CONTAINER_FILE) as AwilixContainer;
     const nodes = inspectContainer(container);
     graph = buildGraph(nodes);
   });

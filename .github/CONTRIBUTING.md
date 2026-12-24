@@ -42,7 +42,6 @@ src/
   inspect.ts      container introspection (spy-based, awilix-version-agnostic)
   graph.ts        build graph + cycle detection
   focus.ts        focusSubgraph() and limitDepth()
-  load.ts         load container files (CJS, ESM, TypeScript)
   open.ts         --open flag: launch browser
   format/
     dot.ts        Graphviz DOT formatter
@@ -51,7 +50,7 @@ src/
     html.ts       self-contained HTML formatter
 test/
   *.test.ts       Vitest unit tests
-  fixtures/       container files used by load.test.ts and e2e.test.ts
+  fixtures/       helper.ts: builds temporary container files for analyze.test.ts
 examples/
   container.js    demo Awilix container
 ```
